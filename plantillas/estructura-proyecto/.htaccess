@@ -1,0 +1,32 @@
+# Configuración de Apache para Proyecto PHP
+# Redirigir todas las peticiones al Front Controller
+
+RewriteEngine On
+
+# Redirigir a public/ si se accede a la raíz
+RewriteRule ^$ public/ [L]
+
+# Redirigir todas las peticiones a public/
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Configuración de seguridad
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "composer.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "composer.lock">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevenir acceso a directorios sensibles
+<DirectoryMatch "^(app|database|tests|vendor|storage)">
+    Order allow,deny
+    Deny from all
+</DirectoryMatch>
